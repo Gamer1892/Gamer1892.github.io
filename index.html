@@ -493,7 +493,7 @@ const MOVES={
   headkick:{n:'Head kick',k:'foot',s:1,t:'head',dmg:19,cost:23,dur:.72,range:1.55,w:[-.45,.4,-.4],m:[-1.05,1.55,.5],e:[.2,1.66,.95],tw:1.2,lean:1.5,hip:.13,side:1},
   wheel:{n:'Spinning wheel kick',k:'foot',s:1,t:'head',dmg:23,cost:30,dur:.92,range:1.6,w:[-.3,.5,-.3],m:[-.9,1.5,.35],e:[.15,1.68,1],spin:1,lean:1.5,hip:.13,side:1},
   axe:{n:'Axe kick',k:'foot',s:1,t:'head',dmg:17,cost:22,dur:.82,range:1.45,w:[-.2,1.2,.55],m:[-.1,2.4,.7],e:[0,1.55,.95],lean:1.2,hip:.15},
-  shoot:{n:'Takedown',dur:.85,cost:24,range:1.55,at:.66},
+  shoot:{n:'Takedown',dur:.64,cost:24,range:1.55,at:.66},
   gpunch:{n:'Ground punch',ground:1,t:'head',dmg:4,cost:6,dur:.34},
   gelbow:{n:'Ground elbow',ground:1,t:'head',dmg:7,cost:11,dur:.48},
   gknee:{n:'Ground knee',ground:1,t:'body',dmg:6,cost:9,dur:.46}
@@ -698,8 +698,8 @@ function tryTakedown(a,d){
   const pos=V((a.pos.x+d.pos.x)/2,0,(a.pos.z+d.pos.z)/2);
   pos.x=clamp(pos.x,-1.6,1.6);pos.z=clamp(pos.z,-1.6,1.6);
   ground={top:a,bot:d,phase:'pos',pos2:'guard',sub:null,t:0,meter:0,yaw,pos,arm:0,released:false,ai:0,bai:0,pass:null,passCool:.8};
-  blendFrom(a,.42,.12);blendFrom(d,.46,.55);banner('TAKEDOWN!',.9);
-  setTimeout(()=>{noise(.3,300,.55);tone(75,.3,.5,'sine',35);shake=.13;},330);
+  blendFrom(a,.3,.12);blendFrom(d,.33,.5);banner('TAKEDOWN!',.9);
+  setTimeout(()=>{noise(.3,300,.55);tone(75,.3,.5,'sine',35);shake=.13;},240);
 }
 function startPass(){
   const g=ground,t=g.top;
@@ -919,7 +919,7 @@ function think(f,o){
   const react=[.45,.28,.17][diff], aggro=[.3,.55,.78][diff], guard=[.15,.4,.62][diff];
   a.t-=DT;a.block-=DT;
   if(o.punch&&o.punch.t<DT*1.5){
-    if(o.punch.type==='shoot'){if(Math.random()<[.2,.45,.7][diff])a.sprawlIn=[.34,.25,.18][diff];}
+    if(o.punch.type==='shoot'){if(Math.random()<[.2,.45,.7][diff])a.sprawlIn=[.28,.21,.15][diff];}
     else if(Math.random()<guard&&d<1.7)a.block=.42;
   }
   if(a.sprawlIn>0){a.sprawlIn-=DT;if(a.sprawlIn<=0)takedownKey(f,o);}
